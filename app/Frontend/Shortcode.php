@@ -37,6 +37,41 @@ class Shortcode {
 	protected $repository;
 
 	/**
+	 * Visitor-facing strings used by assets/js/frontend.js.
+	 *
+	 * Passed to the script as productbay_frontend.i18n so they can be
+	 * translated; the script falls back to the English text if a key is absent.
+	 *
+	 * @since 1.3.7
+	 *
+	 * @return array<string,string>
+	 */
+	public static function get_i18n_strings() {
+		return array(
+			'select_options'        => __( 'Please select product options first.', 'productbay' ),
+			'select_all_options'    => __( 'Please select options for all variable products before adding to cart.', 'productbay' ),
+			'adding'                => __( 'Adding...', 'productbay' ),
+			'added'                 => __( 'Added!', 'productbay' ),
+			'added_check'           => __( 'Added ✓', 'productbay' ),
+			'error'                 => __( 'Error', 'productbay' ),
+			'error_adding_product'  => __( 'Error adding product.', 'productbay' ),
+			'error_adding_products' => __( 'Error adding products.', 'productbay' ),
+			'error_adding_to_cart'  => __( 'Error adding to cart', 'productbay' ),
+			'server_error'          => __( 'Server error', 'productbay' ),
+			'some_items_issues'     => __( 'Some items had issues:', 'productbay' ),
+			'clear'                 => __( 'Clear', 'productbay' ),
+			'clear_title'           => __( 'Warning: This will clear all your active selections', 'productbay' ),
+			'bulk_list'             => __( 'Bulk list', 'productbay' ),
+			'close_popup'           => __( 'Close popup', 'productbay' ),
+			'remove_item'           => __( 'Remove item', 'productbay' ),
+			'product_number'        => __( 'Product #', 'productbay' ),
+			'total'                 => __( 'Total:', 'productbay' ),
+			'add_all_to_cart'       => __( 'Add All to Cart', 'productbay' ),
+			'default'               => __( 'Default', 'productbay' ),
+		);
+	}
+
+	/**
 	 * Constructor.
 	 *
 	 * @param TableRepository $repository Table repository instance.
@@ -236,6 +271,7 @@ class Shortcode {
 				'currency_decimals'     => absint( get_option( 'woocommerce_price_num_decimals', 2 ) ),
 				'currency_decimal_sep'  => wc_get_price_decimal_separator(),
 				'currency_thousand_sep' => wc_get_price_thousand_separator(),
+				'i18n'                  => self::get_i18n_strings(),
 			)
 		);
 

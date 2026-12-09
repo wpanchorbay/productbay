@@ -4,6 +4,18 @@ All notable changes to ProductBay are documented on this page.
 
 Looking for Pro version changes? See the **[Pro Changelog](./pro-changelog.md)**.
 
+## 1.3.7
+
+* **Updated:** Tested with WordPress 7.2.
+* **Improvement:** On desktop, the "3 options available" line under a variable or grouped product's name now sits on its own line instead of running into the name.
+* **Improvement:** Product names and attribute values in the bulk list popup are now escaped before they are shown, so a name containing markup or an ampersand displays as plain text.
+* **Improvement:** The remaining shopper-facing text in the product table script ("Adding...", "Added!", "Add All to Cart", "Total:", "Clear" and the cart error messages) is now translatable. They reach the script as `productbay_frontend.i18n`.
+* **Improvement:** The error messages shoppers can see when an add-to-cart or table request fails are now translatable.
+
+## 1.3.6
+
+* **Improvement:** Tested with WooCommerce 11.3 and WordPress 7.1; `WC tested up to` is now `11.3`.
+
 ## 1.3.5
 
 * **Security:** `TableRepository::delete_table()` did not verify that the given ID belonged to a `productbay_table`, while `get_table()` always had. A `DELETE` to `productbay/v1/tables/{id}` therefore force-deleted whatever post carried that ID — a page, a product, an order — with no trash step.

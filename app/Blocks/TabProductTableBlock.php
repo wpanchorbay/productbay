@@ -308,6 +308,7 @@ class TabProductTableBlock {
 					'currency_decimals'     => absint( \get_option( 'woocommerce_price_num_decimals', 2 ) ),
 					'currency_decimal_sep'  => \wc_get_price_decimal_separator(),
 					'currency_thousand_sep' => \wc_get_price_thousand_separator(),
+					'i18n'                  => \WpabProductBay\Frontend\Shortcode::get_i18n_strings(),
 				)
 			);
 		}

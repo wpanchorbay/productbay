@@ -89,11 +89,11 @@ class AjaxRenderer {
 	 */
 	public function handle_get_cart_data() {
 		if ( ! check_ajax_referer( 'productbay_frontend', 'nonce', false ) ) {
-			\wp_send_json_error( array( 'message' => 'Invalid nonce' ) );
+			\wp_send_json_error( array( 'message' => __( 'Invalid nonce', 'productbay' ) ) );
 		}
 
 		if ( ! function_exists( 'WC' ) || ! WC()->cart ) {
-			\wp_send_json_error( array( 'message' => 'Cart unavailable' ) );
+			\wp_send_json_error( array( 'message' => __( 'Cart unavailable', 'productbay' ) ) );
 		}
 
 		\wp_send_json_success( array( 'cart_data' => TableRenderer::get_cart_data() ) );
@@ -110,12 +110,12 @@ class AjaxRenderer {
 	 */
 	public function handle_filter() {
 		if ( ! check_ajax_referer( 'productbay_frontend', 'nonce', false ) ) {
-			\wp_send_json_error( array( 'message' => 'Invalid nonce' ) );
+			\wp_send_json_error( array( 'message' => __( 'Invalid nonce', 'productbay' ) ) );
 		}
 
 		$table_id  = intval( $_POST['table_id'] ?? 0 );
 		$s         = sanitize_text_field( wp_unslash( $_POST['s'] ?? '' ) );
-		$paged     = intval( $_POST['paged'] ?? 1 );
+		$paged     = max( 1, intval( $_POST['paged'] ?? 1 ) );
 		$page_url  = esc_url_raw( wp_unslash( $_POST['page_url'] ?? '' ) );
 		$price_min = isset( $_POST['price_min'] ) && $_POST['price_min'] !== '' ? floatval( $_POST['price_min'] ) : null;
 		$price_max = isset( $_POST['price_max'] ) && $_POST['price_max'] !== '' ? floatval( $_POST['price_max'] ) : null;
@@ -136,17 +136,17 @@ class AjaxRenderer {
 		}
 
 		if ( ! $table_id ) {
-			\wp_send_json_error( array( 'message' => 'Invalid table ID' ) );
+			\wp_send_json_error( array( 'message' => __( 'Invalid table ID', 'productbay' ) ) );
 		}
 
 		$table = $this->repository->get_table( $table_id, false );
 		if ( ! $table ) {
-			\wp_send_json_error( array( 'message' => 'Table not found' ) );
+			\wp_send_json_error( array( 'message' => __( 'Table not found', 'productbay' ) ) );
 		}
 
 		// Security Hardening: Ensure table is published.
 		if ( 'publish' !== ( $table['status'] ?? '' ) ) {
-			\wp_send_json_error( array( 'message' => 'This table is not available for public viewing.' ) );
+			\wp_send_json_error( array( 'message' => __( 'This table is not available for public viewing.', 'productbay' ) ) );
 		}
 
 		// Initialize renderer.
@@ -190,7 +190,7 @@ class AjaxRenderer {
 	 */
 	public function handle_bulk_add_to_cart() {
 		if ( ! check_ajax_referer( 'productbay_frontend', 'nonce', false ) ) {
-			\wp_send_json_error( array( 'message' => 'Invalid nonce' ) );
+			\wp_send_json_error( array( 'message' => __( 'Invalid nonce', 'productbay' ) ) );
 		}
 
 		$raw_items = wp_unslash( $_POST['items'] ?? array() ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized below per field

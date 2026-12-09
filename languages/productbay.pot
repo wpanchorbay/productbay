@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: ProductBay – High-Performance Product Table for WooCommerce 1.3.5\n"
+"Project-Id-Version: ProductBay – High-Performance Product Table for WooCommerce 1.3.7\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/productbay\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-22T13:45:07+00:00\n"
+"POT-Creation-Date: 2026-12-09T11:54:49+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: productbay\n"
@@ -179,7 +179,7 @@ msgstr ""
 #. translators: 1: table title, 2: table status, e.g. "draft"
 #: app/Blocks/ProductTableBlock.php:92
 #: app/Blocks/TabProductTableBlock.php:160
-#: app/Frontend/Shortcode.php:162
+#: app/Frontend/Shortcode.php:197
 #, php-format
 msgid "ProductBay: Table \"%1$s\" is not visible to visitors (status: %2$s). It will appear here once it is published."
 msgstr ""
@@ -200,12 +200,12 @@ msgstr ""
 msgid "The table \"%s\" rendered completely empty. Please check your table configuration, product source, and filters."
 msgstr ""
 
-#: app/Core/Plugin.php:79
+#: app/Core/Plugin.php:80
 msgid "ProductBay Tables"
 msgstr ""
 
 #. translators: 1: Table title, 2: Table ID
-#: app/Core/Plugin.php:222
+#: app/Core/Plugin.php:227
 #, php-format
 msgid "Table \"%1$s\" (ID: %2$d) modified."
 msgstr ""
@@ -308,6 +308,28 @@ msgctxt "table status"
 msgid "pending review"
 msgstr ""
 
+#: app/Frontend/AjaxRenderer.php:92
+#: app/Frontend/AjaxRenderer.php:113
+#: app/Frontend/AjaxRenderer.php:193
+msgid "Invalid nonce"
+msgstr ""
+
+#: app/Frontend/AjaxRenderer.php:96
+msgid "Cart unavailable"
+msgstr ""
+
+#: app/Frontend/AjaxRenderer.php:139
+msgid "Invalid table ID"
+msgstr ""
+
+#: app/Frontend/AjaxRenderer.php:144
+msgid "Table not found"
+msgstr ""
+
+#: app/Frontend/AjaxRenderer.php:149
+msgid "This table is not available for public viewing."
+msgstr ""
+
 #: app/Frontend/AjaxRenderer.php:198
 msgid "No products selected"
 msgstr ""
@@ -358,8 +380,104 @@ msgstr ""
 msgid "Failed to add products to cart."
 msgstr ""
 
+#: app/Frontend/Shortcode.php:51
+msgid "Please select product options first."
+msgstr ""
+
+#: app/Frontend/Shortcode.php:52
+msgid "Please select options for all variable products before adding to cart."
+msgstr ""
+
+#: app/Frontend/Shortcode.php:53
+msgid "Adding..."
+msgstr ""
+
+#: app/Frontend/Shortcode.php:54
+msgid "Added!"
+msgstr ""
+
+#: app/Frontend/Shortcode.php:55
+msgid "Added ✓"
+msgstr ""
+
+#: app/Frontend/Shortcode.php:56
+#: assets/js/admin.js:19
+#: assets/js/admin.js:20
+#: assets/js/admin.js:22
+#: assets/js/admin.js:24
+#: assets/js/admin.js:25
+#: assets/js/admin.js:26
+#: assets/js/admin.js:29
+#: blocks/product-table/index.js:19
+#: blocks/product-table/index.js:20
+#: blocks/tab-product-table/index.js:19
+#: blocks/tab-product-table/index.js:20
+msgid "Error"
+msgstr ""
+
+#: app/Frontend/Shortcode.php:57
+msgid "Error adding product."
+msgstr ""
+
+#: app/Frontend/Shortcode.php:58
+msgid "Error adding products."
+msgstr ""
+
+#: app/Frontend/Shortcode.php:59
+msgid "Error adding to cart"
+msgstr ""
+
+#: app/Frontend/Shortcode.php:60
+msgid "Server error"
+msgstr ""
+
+#: app/Frontend/Shortcode.php:61
+msgid "Some items had issues:"
+msgstr ""
+
+#: app/Frontend/Shortcode.php:62
+#: app/Frontend/TableRenderer.php:318
+#: app/Frontend/TableRenderer.php:2017
+#: assets/js/admin.js:20
+#: blocks/product-table/index.js:20
+#: blocks/tab-product-table/index.js:20
+msgid "Clear"
+msgstr ""
+
+#: app/Frontend/Shortcode.php:63
+msgid "Warning: This will clear all your active selections"
+msgstr ""
+
+#: app/Frontend/Shortcode.php:64
+msgid "Bulk list"
+msgstr ""
+
+#: app/Frontend/Shortcode.php:65
+msgid "Close popup"
+msgstr ""
+
+#: app/Frontend/Shortcode.php:66
+msgid "Remove item"
+msgstr ""
+
+#: app/Frontend/Shortcode.php:67
+msgid "Product #"
+msgstr ""
+
+#: app/Frontend/Shortcode.php:68
+msgid "Total:"
+msgstr ""
+
+#: app/Frontend/Shortcode.php:69
+msgid "Add All to Cart"
+msgstr ""
+
+#: app/Frontend/Shortcode.php:70
+msgid "Default"
+msgstr ""
+
 #. translators: 1: table title, 2: table status, e.g. "draft"
-#: app/Frontend/Shortcode.php:89
+#: app/Frontend/Shortcode.php:124
 #, php-format
 msgid "ProductBay: Previewing \"%1$s\" (status: %2$s). This URL is not accessible to public visitors."
 msgstr ""
@@ -371,14 +489,6 @@ msgstr ""
 
 #: app/Frontend/TableRenderer.php:318
 msgid "Reset all filters to default"
-msgstr ""
-
-#: app/Frontend/TableRenderer.php:318
-#: app/Frontend/TableRenderer.php:2017
-#: assets/js/admin.js:20
-#: blocks/product-table/index.js:20
-#: blocks/tab-product-table/index.js:20
-msgid "Clear"
 msgstr ""
 
 #: app/Frontend/TableRenderer.php:348
@@ -413,7 +523,7 @@ msgstr ""
 #: assets/js/admin.js:13
 #: assets/js/admin.js:16
 #: assets/js/admin.js:19
-#: assets/js/admin.js:28
+#: assets/js/admin.js:29
 #: blocks/product-table/index.js:13
 #: blocks/product-table/index.js:16
 #: blocks/product-table/index.js:19
@@ -2697,20 +2807,6 @@ msgid "Text copied to clipboard"
 msgstr ""
 
 #: assets/js/admin.js:19
-#: assets/js/admin.js:20
-#: assets/js/admin.js:22
-#: assets/js/admin.js:24
-#: assets/js/admin.js:25
-#: assets/js/admin.js:26
-#: assets/js/admin.js:28
-#: blocks/product-table/index.js:19
-#: blocks/product-table/index.js:20
-#: blocks/tab-product-table/index.js:19
-#: blocks/tab-product-table/index.js:20
-msgid "Error"
-msgstr ""
-
-#: assets/js/admin.js:19
 #: blocks/product-table/index.js:19
 #: blocks/tab-product-table/index.js:19
 msgid "Failed to copy to clipboard. Please copy manually."
@@ -2760,7 +2856,7 @@ msgid "Specific Categories"
 msgstr ""
 
 #: assets/js/admin.js:19
-#: assets/js/admin.js:28
+#: assets/js/admin.js:29
 msgid "Welcome to ProductBay"
 msgstr ""
 
@@ -2975,56 +3071,56 @@ msgid "Reload"
 msgstr ""
 
 #: assets/js/admin.js:20
-#: assets/js/admin.js:28
+#: assets/js/admin.js:29
 #: blocks/product-table/index.js:20
 #: blocks/tab-product-table/index.js:20
 msgid "No products found!"
 msgstr ""
 
 #: assets/js/admin.js:20
-#: assets/js/admin.js:28
+#: assets/js/admin.js:29
 #: blocks/product-table/index.js:20
 #: blocks/tab-product-table/index.js:20
 msgid "Your WooCommerce store appears to be empty. Add some products to create a table."
 msgstr ""
 
 #: assets/js/admin.js:20
-#: assets/js/admin.js:28
+#: assets/js/admin.js:29
 #: blocks/product-table/index.js:20
 #: blocks/tab-product-table/index.js:20
 msgid "Add your first product"
 msgstr ""
 
 #: assets/js/admin.js:20
-#: assets/js/admin.js:28
+#: assets/js/admin.js:29
 #: blocks/product-table/index.js:20
 #: blocks/tab-product-table/index.js:20
 msgid "No products on sale!"
 msgstr ""
 
 #: assets/js/admin.js:20
-#: assets/js/admin.js:28
+#: assets/js/admin.js:29
 #: blocks/product-table/index.js:20
 #: blocks/tab-product-table/index.js:20
 msgid "Set sale prices on some products to use this source type."
 msgstr ""
 
 #: assets/js/admin.js:20
-#: assets/js/admin.js:28
+#: assets/js/admin.js:29
 #: blocks/product-table/index.js:20
 #: blocks/tab-product-table/index.js:20
 msgid "Manage products"
 msgstr ""
 
 #: assets/js/admin.js:20
-#: assets/js/admin.js:28
+#: assets/js/admin.js:29
 #: blocks/product-table/index.js:20
 #: blocks/tab-product-table/index.js:20
 msgid "Table Columns"
 msgstr ""
 
 #: assets/js/admin.js:20
-#: assets/js/admin.js:28
+#: assets/js/admin.js:29
 #: blocks/product-table/index.js:20
 #: blocks/tab-product-table/index.js:20
 msgid "Configure which columns to display and their order"
@@ -3037,14 +3133,14 @@ msgid "Table"
 msgstr ""
 
 #: assets/js/admin.js:20
-#: assets/js/admin.js:28
+#: assets/js/admin.js:29
 #: blocks/product-table/index.js:20
 #: blocks/tab-product-table/index.js:20
 msgid "Display"
 msgstr ""
 
 #: assets/js/admin.js:20
-#: assets/js/admin.js:28
+#: assets/js/admin.js:29
 #: blocks/product-table/index.js:20
 #: blocks/tab-product-table/index.js:20
 msgid "Options"
@@ -3121,14 +3217,14 @@ msgstr ""
 
 #: assets/js/admin.js:20
 #: assets/js/admin.js:23
-#: assets/js/admin.js:28
+#: assets/js/admin.js:29
 #: blocks/product-table/index.js:20
 #: blocks/tab-product-table/index.js:20
 msgid "Copied!"
 msgstr ""
 
 #: assets/js/admin.js:20
-#: assets/js/admin.js:28
+#: assets/js/admin.js:29
 #: blocks/product-table/index.js:20
 #: blocks/tab-product-table/index.js:20
 msgid "Copy"
@@ -3183,7 +3279,7 @@ msgid "Click toggle to publish"
 msgstr ""
 
 #: assets/js/admin.js:20
-#: assets/js/admin.js:28
+#: assets/js/admin.js:29
 #: blocks/product-table/index.js:20
 #: blocks/tab-product-table/index.js:20
 msgid "Table name is required."
@@ -3200,21 +3296,21 @@ msgstr ""
 #: assets/js/admin.js:24
 #: assets/js/admin.js:25
 #: assets/js/admin.js:26
-#: assets/js/admin.js:28
+#: assets/js/admin.js:29
 #: blocks/product-table/index.js:20
 #: blocks/tab-product-table/index.js:20
 msgid "Success"
 msgstr ""
 
 #: assets/js/admin.js:20
-#: assets/js/admin.js:28
+#: assets/js/admin.js:29
 #: blocks/product-table/index.js:20
 #: blocks/tab-product-table/index.js:20
 msgid "Table saved successfully."
 msgstr ""
 
 #: assets/js/admin.js:20
-#: assets/js/admin.js:28
+#: assets/js/admin.js:29
 #: blocks/product-table/index.js:20
 #: blocks/tab-product-table/index.js:20
 msgid "Failed to save table."
@@ -3551,142 +3647,156 @@ msgid "Open menu"
 msgstr ""
 
 #: assets/js/admin.js:28
+msgid "Get ProductBay Pro with 70% OFF this Black Friday"
+msgstr ""
+
+#: assets/js/admin.js:28
+msgid "Get ProductBay Pro with 70% OFF"
+msgstr ""
+
+#. translators: %s: Countdown to the end of the sale, for example 05:32:10.
+#: assets/js/admin.js:29
+#, js-format
+msgid "Last day: Get ProductBay Pro with 70%% OFF. Ends in %s"
+msgstr ""
+
+#: assets/js/admin.js:29
 msgid "Learn More"
 msgstr ""
 
-#: assets/js/admin.js:28
+#: assets/js/admin.js:29
 msgid "Explore ProductBay details or read the documentation to master it in minutes."
 msgstr ""
 
-#: assets/js/admin.js:28
+#: assets/js/admin.js:29
 msgid "Find Details"
 msgstr ""
 
-#: assets/js/admin.js:28
+#: assets/js/admin.js:29
 msgid "Documentation"
 msgstr ""
 
-#: assets/js/admin.js:28
+#: assets/js/admin.js:29
 msgid "Help & Support"
 msgstr ""
 
-#: assets/js/admin.js:28
+#: assets/js/admin.js:29
 msgid "Need help? Have a feature request? We'd love to hear from you."
 msgstr ""
 
-#: assets/js/admin.js:28
+#: assets/js/admin.js:29
 msgid "Community Support"
 msgstr ""
 
-#: assets/js/admin.js:28
+#: assets/js/admin.js:29
 msgid "Registered User Help"
 msgstr ""
 
-#: assets/js/admin.js:28
+#: assets/js/admin.js:29
 msgid "Email Us"
 msgstr ""
 
-#: assets/js/admin.js:28
+#: assets/js/admin.js:29
 msgid "ProductBay v"
 msgstr ""
 
-#: assets/js/admin.js:28
+#: assets/js/admin.js:29
 msgid "Pro v"
 msgstr ""
 
-#: assets/js/admin.js:28
+#: assets/js/admin.js:29
 msgid "Create a New Table"
 msgstr ""
 
-#: assets/js/admin.js:28
+#: assets/js/admin.js:29
 msgid "Table Name"
 msgstr ""
 
-#: assets/js/admin.js:28
+#: assets/js/admin.js:29
 msgid "e.g. Summer Sale Products"
 msgstr ""
 
-#: assets/js/admin.js:28
+#: assets/js/admin.js:29
 msgid "Table Created Successfully!"
 msgstr ""
 
-#: assets/js/admin.js:28
+#: assets/js/admin.js:29
 msgid "Your ProductBay table is ready to be embedded on your website"
 msgstr ""
 
-#: assets/js/admin.js:28
+#: assets/js/admin.js:29
 msgid "Your Shortcode"
 msgstr ""
 
-#: assets/js/admin.js:28
+#: assets/js/admin.js:29
 msgid "Copy and paste this code into any page or post"
 msgstr ""
 
-#: assets/js/admin.js:28
+#: assets/js/admin.js:29
 msgid "View/Edit this table"
 msgstr ""
 
-#: assets/js/admin.js:28
+#: assets/js/admin.js:29
 msgid "Show all tables"
 msgstr ""
 
-#: assets/js/admin.js:28
+#: assets/js/admin.js:29
 msgid "Setup"
 msgstr ""
 
-#: assets/js/admin.js:28
+#: assets/js/admin.js:29
 msgid "Columns"
 msgstr ""
 
-#: assets/js/admin.js:28
+#: assets/js/admin.js:29
 msgid "Finish"
 msgstr ""
 
-#: assets/js/admin.js:28
+#: assets/js/admin.js:29
 msgid "Name your table and choose a product source"
 msgstr ""
 
-#: assets/js/admin.js:28
+#: assets/js/admin.js:29
 msgid "Select and configure the columns for your table"
 msgstr ""
 
-#: assets/js/admin.js:28
+#: assets/js/admin.js:29
 msgid "Customize colors, layout, and typography"
 msgstr ""
 
-#: assets/js/admin.js:28
+#: assets/js/admin.js:29
 msgid "Configure search, pagination, and cart options"
 msgstr ""
 
-#: assets/js/admin.js:28
+#: assets/js/admin.js:29
 msgid "Your table is ready!"
 msgstr ""
 
-#: assets/js/admin.js:28
+#: assets/js/admin.js:29
 msgid "Close wizard"
 msgstr ""
 
-#: assets/js/admin.js:28
+#: assets/js/admin.js:29
 msgid "Back"
 msgstr ""
 
-#: assets/js/admin.js:28
+#: assets/js/admin.js:29
 msgid "Creating..."
 msgstr ""
 
-#: assets/js/admin.js:28
+#: assets/js/admin.js:29
 msgid "Create Table"
 msgstr ""
 
-#: assets/js/admin.js:28
+#: assets/js/admin.js:29
 msgid "Next"
 msgstr ""
 
-#: assets/js/admin.js:28
+#: assets/js/admin.js:29
 msgid "Open Create Table Wizard"
 msgstr ""
 
-#: assets/js/admin.js:28
+#: assets/js/admin.js:29
 msgid "Getting everything ready for you..."
 msgstr ""
 

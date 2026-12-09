@@ -284,6 +284,16 @@
     flex-shrink: 0;
 }
 
+/* Grouped/variable sub-heading (e.g. "3 options available"): always sits on
+   its own line under the product name, on desktop as well as in stacked cards. */
+.productbay-wrapper .productbay-product-subtitle {
+    display: block;
+    margin-top: 2px;
+    font-size: 12px;
+    font-weight: 400;
+    color: #64748b;
+}
+
 /* ========================================================================
    3. TABLE
    ======================================================================== */

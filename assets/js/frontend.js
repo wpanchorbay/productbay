@@ -2,6 +2,19 @@
     'use strict';
 
     /**
+     * Translated visitor-facing string (productbay_frontend.i18n), falling back
+     * to the English text when the key is missing.
+     */
+    function esc(v) {
+        return $('<div>').text(String(v == null ? '' : v)).html();
+    }
+
+    function t(key, fallback) {
+        const strings = (window.productbay_frontend && window.productbay_frontend.i18n) || {};
+        return strings[key] || fallback;
+    }
+
+    /**
      * Format a price value using WooCommerce currency settings
      * passed via wp_localize_script.
      */
@@ -1068,7 +1081,7 @@
             if ($variableWrap.length) {
                 variationId = parseInt($variableWrap.find('.productbay-variation-id').val(), 10) || 0;
                 if (!variationId) {
-                    alert('Please select product options first.');
+                    alert(t('select_options', 'Please select product options first.'));
                     return;
                 }
                 $variableWrap.find('.productbay-variation-select').each(function () {
@@ -1081,7 +1094,7 @@
                 $btn.data('original-text', $btn.text());
             }
             const originalLabel = $btn.data('original-text');
-            $btn.text('Adding...').prop('disabled', true);
+            $btn.text(t('adding', 'Adding...')).prop('disabled', true);
 
             const itemsPayload = productIds.map(id => ({
                 product_id: parseInt(id.trim(), 10),
@@ -1124,13 +1137,13 @@
                         $btn.prop('disabled', false);
 
                     } else {
-                        const msg = response.data?.errors?.join('\n') || response.data?.message || 'Error adding product.';
+                        const msg = response.data?.errors?.join('\n') || response.data?.message || t('error_adding_product', 'Error adding product.');
                         alert(msg);
                         $btn.text(originalLabel).prop('disabled', false);
                     }
                 },
                 error: () => {
-                    alert('Server error');
+                    alert(t('server_error', 'Server error'));
                     $btn.text(originalLabel).prop('disabled', false);
                 }
             });
@@ -1159,7 +1172,7 @@
                 const text = `Add ${totalItems} item${totalItems > 1 ? 's' : ''} for ${formatPrice(totalPrice)}`;
                 this.$bulkBtn.text(text).prop('disabled', false);
                 if (this.features.clearAllButton !== false && !this.$wrapper.find('.productbay-btn-clear-all').length) {
-                    this.$wrapper.find('.productbay-btn-group').append('<button class="productbay-button productbay-btn-clear-all" title="Warning: This will clear all your active selections">Clear</button>');
+                    this.$wrapper.find('.productbay-btn-group').append(`<button class="productbay-button productbay-btn-clear-all" title="${esc(t('clear_title', 'Warning: This will clear all your active selections'))}">${esc(t('clear', 'Clear'))}</button>`);
                 }
 
                 if (this.features.selectedItemsPanel?.enabled !== false) {
@@ -1207,13 +1220,13 @@
             });
 
             if (invalidItems.length > 0) {
-                alert('Please select options for all variable products before adding to cart.');
+                alert(t('select_all_options', 'Please select options for all variable products before adding to cart.'));
                 return;
             }
 
             const $btn = this.$bulkBtn;
             const originalText = $btn.text();
-            $btn.text('Adding...').prop('disabled', true);
+            $btn.text(t('adding', 'Adding...')).prop('disabled', true);
 
             // Build items array
             const items = [];
@@ -1240,7 +1253,7 @@
                 success: (response) => {
                     if (response.success) {
                         const data = response.data || {};
-                        $btn.text('Added!');
+                        $btn.text(t('added', 'Added!'));
 
                         // Update the theme's cart icon / mini-cart without a page reload.
                         this.updateThemeCart(data);
@@ -1252,7 +1265,7 @@
                         // Show warnings if any
                         if (data.warnings && data.warnings.length > 0) {
                             setTimeout(() => {
-                                alert('Some items had issues:\n' + data.warnings.join('\n'));
+                                alert(t('some_items_issues', 'Some items had issues:') + '\n' + data.warnings.join('\n'));
                             }, 500);
                         }
 
@@ -1271,13 +1284,13 @@
                             this.saveSelectionsToStorage();
                         }, 2000);
                     } else {
-                        const msg = response.data?.errors?.join('\n') || response.data?.message || 'Error adding products.';
+                        const msg = response.data?.errors?.join('\n') || response.data?.message || t('error_adding_products', 'Error adding products.');
                         alert(msg);
                         $btn.text(originalText).prop('disabled', false);
                     }
                 },
                 error: () => {
-                    alert('Server error');
+                    alert(t('server_error', 'Server error'));
                     $btn.text(originalText).prop('disabled', false);
                 }
             });
@@ -1302,7 +1315,7 @@
                         key: key,
                         variationId: data.variationId,
                         quantity: data.quantity,
-                        label: attrParts.join(' / ') || 'Default'
+                        label: attrParts.join(' / ') || t('default', 'Default')
                     });
                 }
             });
@@ -1391,10 +1404,12 @@
                 return;
             }
 
+            // Product names, images and attribute values come from the page, so escape
+            // them before they are written back as HTML.
             let totalPrice = 0;
             let html = '<div class="productbay-popup-header">';
-            html += `<strong>Bulk list <span class="productbay-popup-count">(${this.selectedProducts.size})</span></strong>`;
-            html += '<button class="productbay-popup-close" title="Close popup">&times;</button>';
+            html += `<strong>${esc(t('bulk_list', 'Bulk list'))} <span class="productbay-popup-count">(${this.selectedProducts.size})</span></strong>`;
+            html += `<button class="productbay-popup-close" title="${esc(t('close_popup', 'Close popup'))}">&times;</button>`;
             html += '</div>';
             html += '<div class="productbay-popup-items">';
 
@@ -1404,28 +1419,28 @@
 
                 // Get product info from the row (fallback)
                 const $row = this.$tbody.find(`tr[data-product-id="${id}"]`);
-                const name = item.name || $row.find('.productbay-product-title').text().trim() || `Product #${id}`;
+                const name = item.name || $row.find('.productbay-product-title').text().trim() || `${t('product_number', 'Product #')}${id}`;
                 const img = item.img || $row.find('img').first().attr('src') || '';
 
                 html += `<div class="productbay-popup-item" data-id="${id}">`;
-                if (img) html += `<img src="${img}" class="productbay-popup-thumb" />`;
+                if (img) html += `<img src="${esc(img)}" class="productbay-popup-thumb" />`;
                 html += `<div class="productbay-popup-info">`;
-                html += `<div class="productbay-popup-name">${name}</div>`;
+                html += `<div class="productbay-popup-name">${esc(name)}</div>`;
                 if (item.variationId) {
                     const attrs = Object.values(item.attributes || {}).filter(Boolean).join(' / ');
-                    html += `<div class="productbay-popup-variation">${attrs}</div>`;
+                    html += `<div class="productbay-popup-variation">${esc(attrs)}</div>`;
                 }
                 html += `<div class="productbay-popup-pricing">`;
                 html += `${item.quantity} &times; ${formatPrice(item.price)} = <strong>${formatPrice(lineTotal)}</strong>`;
                 html += `</div></div>`;
-                html += `<button class="productbay-popup-remove" data-product-id="${id}" title="Remove item">&times;</button>`;
+                html += `<button class="productbay-popup-remove" data-product-id="${id}" title="${esc(t('remove_item', 'Remove item'))}">&times;</button>`;
                 html += `</div>`;
             });
 
             html += '</div>';
             html += `<div class="productbay-popup-footer">`;
-            html += `<div class="productbay-popup-total">Total: <strong>${formatPrice(totalPrice)}</strong></div>`;
-            html += `<button class="productbay-popup-add-all productbay-button">Add All to Cart</button>`;
+            html += `<div class="productbay-popup-total">${esc(t('total', 'Total:'))} <strong>${formatPrice(totalPrice)}</strong></div>`;
+            html += `<button class="productbay-popup-add-all productbay-button">${esc(t('add_all_to_cart', 'Add All to Cart'))}</button>`;
             html += `</div>`;
 
             // Preserve exactly 'is-open' state while updating HTML string
@@ -1531,7 +1546,7 @@
 					attributes: {}
 				}));
 
-				btn.innerHTML = 'Adding...';
+				btn.innerHTML = t('adding', 'Adding...');
 				btn.disabled = true;
 
 				window.jQuery.ajax({
@@ -1546,7 +1561,7 @@
 						if (response.success) {
 							window.location.reload(); // Reload since ajax is visually disabled
 						} else {
-							alert(response.data?.errors?.join('\n') || 'Error');
+							alert(response.data?.errors?.join('\n') || t('error', 'Error'));
 							btn.disabled = false;
 						}
 					}
@@ -1575,7 +1590,7 @@
 		}
 		const originalText = btn.getAttribute('data-original-text');
 
-		btn.innerHTML = 'Adding...';
+		btn.innerHTML = t('adding', 'Adding...');
 		btn.disabled = true;
 
 		const $ = window.jQuery;
@@ -1591,7 +1606,7 @@
 			},
 			success: (response) => {
 				if (response.success) {
-					btn.innerHTML = 'Added ✓';
+					btn.innerHTML = t('added_check', 'Added ✓');
 
 					// Refresh the theme cart icon / mini-cart without a page reload,
 					// mirroring WooCommerce core's AJAX add-to-cart (classic + block).
@@ -1608,16 +1623,16 @@
 					}
 					$(document.body).trigger('added_to_cart', [fragments || {}, data.cart_hash || '']);
 				} else {
-					btn.innerHTML = 'Error';
-					alert(response.data?.errors?.join('\n') || 'Error adding to cart');
+					btn.innerHTML = t('error', 'Error');
+					alert(response.data?.errors?.join('\n') || t('error_adding_to_cart', 'Error adding to cart'));
 				}
 			},
 			error: () => {
-				btn.innerHTML = 'Error';
+				btn.innerHTML = t('error', 'Error');
 			},
 			complete: () => {
 				setTimeout(() => {
-					if (btn.innerHTML === 'Added ✓' || btn.innerHTML === 'Error') {
+					if (btn.innerHTML === t('added_check', 'Added ✓') || btn.innerHTML === t('error', 'Error')) {
 						btn.innerHTML = originalText;
 						btn.disabled = false;
 					}

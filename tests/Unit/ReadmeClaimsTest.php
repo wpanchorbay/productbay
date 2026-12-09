@@ -186,17 +186,13 @@ class ReadmeClaimsTest extends TestCase {
 	}
 
 	/**
-	 * "Tested up to" is a compatibility claim reviewed by WordPress.org and
-	 * shown to users on the plugin page; it must match what the header
-	 * actually declares.
+	 * "Tested up to" lives only in readme.txt. Plugin Check raises
+	 * plugin_header_tested_up_to_not_allowed when it is also in the plugin
+	 * header, because the two copies drift apart.
 	 */
-	public function test_tested_up_to_agrees_between_plugin_header_and_readme() {
-		$header_value = self::header_field( 'Tested up to' );
-		$readme_value = self::readme_field( 'Tested up to' );
-
-		$this->assertNotNull( $header_value, 'Could not find "Tested up to:" in the productbay.php header.' );
-		$this->assertNotNull( $readme_value, 'Could not find "Tested up to:" in readme.txt.' );
-		$this->assertSame( $header_value, $readme_value, '"Tested up to" disagrees between productbay.php and readme.txt.' );
+	public function test_tested_up_to_is_declared_only_in_readme() {
+		$this->assertNull( self::header_field( 'Tested up to' ), '"Tested up to" must not be declared in the productbay.php header.' );
+		$this->assertNotNull( self::readme_field( 'Tested up to' ), 'Could not find "Tested up to:" in readme.txt.' );
 	}
 
 	/**

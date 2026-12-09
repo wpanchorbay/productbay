@@ -12,10 +12,9 @@
  * Plugin URI:        https://wpanchorbay.com/products/productbay
  * Source URI:        https://github.com/wpanchorbay/productbay
  * Description:       WooCommerce product tables with search, filters, and pagination for high-converting, responsive product listings and easy browsing.
- * Version:           1.3.5
- * Stable tag:        1.3.5
+ * Version:           1.3.7
+ * Stable tag:        1.3.7
  * Requires at least: 6.8
- * Tested up to:      7.1
  * Requires PHP:      7.4
  * Author:            WPAnchorBay
  * Author URI:        https://wpanchorbay.com/
@@ -25,7 +24,7 @@
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.txt
  * Requires Plugins:  woocommerce
  * WC requires at least: 6.1
- * WC tested up to:   11.2
+ * WC tested up to:   11.3
  */
 
 // Namespace - ProductBay.
@@ -43,7 +42,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Global Constants
  * Prefixed with PRODUCTBAY_
  */
-define( 'PRODUCTBAY_VERSION', '1.3.5' );
+define( 'PRODUCTBAY_VERSION', '1.3.7' );
 define( 'PRODUCTBAY_PLUGIN_NAME', 'productbay' );
 define( 'PRODUCTBAY_TEXT_DOMAIN', 'productbay' );
 define( 'PRODUCTBAY_OPTION_NAME', 'productbay' );
@@ -53,6 +52,12 @@ define( 'PRODUCTBAY_PLUGIN_BASENAME', \plugin_basename( __FILE__ ) );
 
 // Autoloader (must be loaded before using any composer packages).
 require_once __DIR__ . '/vendor/autoload.php';
+
+// Shared WPAnchorBay deal banner: administrators only, closable, no external requests.
+// Loaded at file scope so its dismiss handler registers on admin-ajax requests too.
+if ( \is_admin() ) {
+	require_once __DIR__ . '/includes/wpab-banner/wpab-banner-loader.php';
+}
 
 /**
  * Load Environment Variables from .env file (development only)
