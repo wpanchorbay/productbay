@@ -4,6 +4,11 @@ All notable changes to ProductBay Pro are documented on this page.
 
 Looking for core changes? See the [Core Changelog](./changelog.md).
 
+## 1.0.4
+
+* **Fix:** The All Tables, Create New Table and Settings screens could stop with a critical error when a saved Lifetime license had no end date. They now open, and the license shows as Lifetime.
+* **Fix:** A license that changes to Lifetime no longer keeps its old end date.
+
 ## 1.0.3
 
 * **Security:** The license key is no longer sent over a connection whose SSL certificate was not verified. A host behind a TLS-intercepting proxy must now supply its CA certificate through the `http_request_args` filter.
