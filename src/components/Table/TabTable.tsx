@@ -36,6 +36,7 @@ const TabTable = ({ className }: TabTableProps) => {
 	const {
 		source,
 		setSourceType,
+		setSourceSort,
 		sourceStats,
 		sourceStatsLoading,
 		fetchSourceStats,
@@ -73,7 +74,11 @@ const TabTable = ({ className }: TabTableProps) => {
 	return (
 		<div className={cn('w-full', className)}>
 			{/* Source Panel wraps the selection logic */}
-			<SourcePanel source={source} setSourceType={setSourceType}>
+			<SourcePanel
+				source={source}
+				setSourceType={setSourceType}
+				setSourceSort={setSourceSort}
+			>
 				{/* All Products - Show statistics */}
 				{source.type === 'all' && (
 					<div className="animate-fade-in space-y-4">

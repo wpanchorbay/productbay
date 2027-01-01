@@ -119,6 +119,7 @@ export interface Column {
 	 * Type-specific settings
 	 * - image: { imageSize, linkTarget }
 	 * - tax: { taxonomy, linkToArchive }
+	 * - date: { dateType: 'published' | 'modified' }
 	 * - cf: { metaKey }
 	 * - combined: { layout, elements }
 	 */
@@ -166,7 +167,7 @@ export interface DataSource {
 
 	/** Sorting configuration */
 	sort: {
-		/** Field to sort by (price, date, title, etc.) */
+		/** 'date', 'published', 'title', 'price' or 'popularity' (see utils/productSort) */
 		orderBy: string;
 
 		/** Sort direction */

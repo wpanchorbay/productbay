@@ -12,7 +12,7 @@ import {
 } from '@dnd-kit/core';
 import { CSS } from '@dnd-kit/utilities';
 import { __, _n } from '@wordpress/i18n';
-import React, { useState, useMemo } from 'react';
+import React, { useId, useState, useMemo } from 'react';
 import {
 	GripVerticalIcon,
 	TrashIcon,
@@ -315,6 +315,7 @@ const SubElementItem: React.FC<{
  */
 const ColumnItem: React.FC<ColumnItemProps> = ({ column, onRemove, onUpdate }) => {
 	const [isExpanded, setIsExpanded] = useState(false);
+	const dateSelectId = useId();
 	const isProActive = !!(window as any).productBaySettings?.proVersion;
 
 	// Sensors for sub-elements reordering
@@ -638,6 +639,35 @@ const ColumnItem: React.FC<ColumnItemProps> = ({ column, onRemove, onUpdate }) =
 							</select>
 						</div>
 					</div>
+
+					{/* Date Column Settings */}
+					{column.type === 'date' && (
+						<div className="pt-3 border-t border-gray-200">
+							<label
+								htmlFor={dateSelectId}
+								className="block text-xs font-medium text-gray-700 mb-1"
+							>
+								{__('Date shown', 'productbay')}
+							</label>
+							<select
+								id={dateSelectId}
+								value={(column.settings?.dateType as string) || 'published'}
+								onChange={(e) =>
+									onUpdate({
+										settings: { ...column.settings, dateType: e.target.value },
+									})
+								}
+								className="w-full px-2 py-1 text-sm border border-gray-300 rounded outline-none focus:border-blue-600 focus:bg-blue-50 focus:shadow-none"
+							>
+								<option value="published">
+									{__('Published date', 'productbay')}
+								</option>
+								<option value="modified">
+									{__('Last modified date', 'productbay')}
+								</option>
+							</select>
+						</div>
+					)}
 
 					{/* Rating Column Settings */}
 					{column.type === 'rating' && (

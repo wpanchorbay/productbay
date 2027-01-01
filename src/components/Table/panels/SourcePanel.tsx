@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useId } from 'react';
 import { cn } from '@/utils/cn';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { Tooltip } from '@/components/ui/Tooltip';
@@ -7,6 +7,7 @@ import { DataSource, SourceType, Product } from '@/types';
 import { ConfirmButton } from '@/components/ui/ConfirmButton';
 import { XIcon, PackageIcon, Trash2Icon } from 'lucide-react';
 import SectionHeading from '@/components/Table/SectionHeading';
+import { getSortChoice, getSortOptions, getSortSetting, SortChoice } from '@/utils/productSort';
 import { CardRadioGroup, CardRadioOption } from '@/components/ui/CardRadioGroup';
 
 /* =============================================================================
@@ -46,11 +47,22 @@ const SOURCE_OPTIONS: CardRadioOption<SourceType>[] = [
 export interface SourcePanelProps {
 	source: DataSource;
 	setSourceType: (type: SourceType) => void;
+	/** Shows the product order control when given. */
+	setSourceSort?: (sort: DataSource['sort']) => void;
 	className?: string;
 	children?: React.ReactNode;
 }
 
-export const SourcePanel = ({ source, setSourceType, className, children }: SourcePanelProps) => {
+export const SourcePanel = ({
+	source,
+	setSourceType,
+	setSourceSort,
+	className,
+	children,
+}: SourcePanelProps) => {
+	// The create wizard can open over the editor, so a fixed id would be on the page twice.
+	const sortSelectId = useId();
+
 	return (
 		<div className={cn('w-full p-4 space-y-8', className)}>
 			{/* =================================================================
@@ -79,6 +91,33 @@ export const SourcePanel = ({ source, setSourceType, className, children }: Sour
 
 				{/* Selected Products Summary (Moved from ProductSearch) */}
 				<SelectedProductsSummary sourceType={source.type} />
+
+				{setSourceSort && (
+					<div className="mt-6">
+						<label
+							htmlFor={sortSelectId}
+							className="block text-sm font-semibold text-gray-700 mb-1"
+						>
+							{__('Product order', 'productbay')}
+						</label>
+						<select
+							id={sortSelectId}
+							value={getSortChoice(source.sort, source.type)}
+							onChange={(e) =>
+								setSourceSort(
+									getSortSetting(e.target.value as SortChoice, source.type)
+								)
+							}
+							className="w-full max-w-xs px-2 py-1.5 text-sm border border-gray-300 rounded bg-white outline-none focus:border-blue-600 focus:bg-blue-50 focus:shadow-none"
+						>
+							{getSortOptions(source.type).map((option) => (
+								<option key={option.value} value={option.value}>
+									{option.label}
+								</option>
+							))}
+						</select>
+					</div>
+				)}
 			</section>
 		</div>
 	);
