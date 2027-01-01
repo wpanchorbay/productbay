@@ -109,6 +109,10 @@ class TableRepository {
 		$settings = isset( $data['settings'] ) ? $data['settings'] : array();
 		$style    = isset( $data['style'] ) ? $data['style'] : array();
 
+		if ( isset( $source['sort'] ) ) {
+			$source['sort'] = ProductSort::normalize( $source['sort'] );
+		}
+
 		$post_data = array(
 			'post_title'  => $title,
 			'post_type'   => self::POST_TYPE,
@@ -123,11 +127,13 @@ class TableRepository {
 			),
 		);
 
+		// Both functions below remove one level of slashes from what they get;
+		// without this a backslash typed into a heading or label is lost.
 		if ( $id > 0 ) {
 			$post_data['ID'] = $id;
-			$post_id         = wp_update_post( $post_data );
+			$post_id         = wp_update_post( wp_slash( $post_data ) );
 		} else {
-			$post_id = wp_insert_post( $post_data );
+			$post_id = wp_insert_post( wp_slash( $post_data ) );
 		}
 
 		if ( is_wp_error( $post_id ) ) {
