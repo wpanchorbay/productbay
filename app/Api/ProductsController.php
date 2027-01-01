@@ -45,7 +45,7 @@ class ProductsController extends ApiController {
 	 * Supports:
 	 * - search: Product name search (fuzzy match)
 	 * - include: Exact product ID
-	 * - sku: SKU exact match or prefix match
+	 * - sku: full or partial SKU match
 	 *
 	 * @since 1.0.0
 	 */
@@ -73,37 +73,9 @@ class ProductsController extends ApiController {
 			$args['include'] = array( (int) $include );
 			$args['limit']   = 1; // Only one product by ID.
 		} elseif ( ! empty( $sku ) ) {
-			// Handle SKU search (exact or prefix match).
-			// Query a bounded set of products and filter by SKU in PHP.
-			// WC's `sku` param only supports exact match, so we fetch a capped set.
-			// and do prefix matching manually. Cap at 200 to avoid unbounded queries.
-			unset( $args['page'] );
-			$args['limit'] = 200;
-			$all_products  = \wc_get_products( $args );
-			$data          = array();
-
-			$sku_lower = strtolower( sanitize_text_field( $sku ) );
-
-			foreach ( $all_products as $product ) {
-				$product_sku = strtolower( $product->get_sku() );
-
-				// Exact match or starts with.
-				if ( $product_sku === $sku_lower || strpos( $product_sku, $sku_lower ) === 0 ) {
-					$data[] = array(
-						'id'    => $product->get_id(),
-						'name'  => $product->get_name(),
-						'sku'   => $product->get_sku(),
-						'price' => $product->get_price_html(),
-						'image' => \wp_get_attachment_image_url( $product->get_image_id(), 'thumbnail' ),
-					);
-				}
-			}
-
-			// Paginate the filtered results.
-			$offset = ( (int) $page - 1 ) * (int) $limit;
-			$data   = array_slice( $data, $offset, (int) $limit );
-
-			return $data;
+			// WooCommerce's `sku` query var is a database LIKE, so this finds
+			// full and partial SKUs across the whole catalogue.
+			$args['sku'] = sanitize_text_field( $sku );
 		} elseif ( ! empty( $search ) ) {
 			// Handle name search (partial match).
 			$args['s'] = $search;
