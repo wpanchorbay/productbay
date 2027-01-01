@@ -9,7 +9,7 @@
  * @since      1.0.0
  * @package    ProductBay
  * @author     WPAnchorBay
- * @copyright  2026 WPAnchorBay
+ * @copyright  2027 WPAnchorBay
  * @license    GPL-2.0-or-later
  * @link       https://wpanchorbay.com/products/productbay
  */

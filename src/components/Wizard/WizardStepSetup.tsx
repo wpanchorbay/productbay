@@ -30,6 +30,7 @@ const WizardStepSetup: React.FC<WizardStepSetupProps> = ({ titleError, onTitleEr
 		setTitle,
 		source,
 		setSourceType,
+		setSourceSort,
 		sourceStats,
 		sourceStatsLoading,
 		fetchSourceStats,
@@ -92,7 +93,11 @@ const WizardStepSetup: React.FC<WizardStepSetupProps> = ({ titleError, onTitleEr
 
 			{/* Product Source Selection */}
 			<div className="space-y-4">
-				<SourcePanel source={source} setSourceType={setSourceType}>
+				<SourcePanel
+					source={source}
+					setSourceType={setSourceType}
+					setSourceSort={setSourceSort}
+				>
 					{/* All Products */}
 					{source.type === 'all' && (
 						<div className="animate-fade-in space-y-4">

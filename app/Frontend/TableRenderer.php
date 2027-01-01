@@ -15,6 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 use WpabProductBay\Data\CacheInvalidator;
+use WpabProductBay\Data\ProductSort;
 use WpabProductBay\Data\TableRepository;
 
 /**
@@ -229,7 +230,7 @@ class TableRenderer {
 		$args = \apply_filters( 'productbay_query_args', $args, $settings, $runtime_args );
 
 		// 2. Execute Query.
-		$query = new \WP_Query( $args );
+		$query = ProductSort::query( $args );
 
 		// Prime the thumbnail caches for the whole page in one go. Without this
 		// the image column costs an extra query per row; WooCommerce's own shop
@@ -555,9 +556,8 @@ class TableRenderer {
 			'post_type'      => 'product',
 			'post_status'    => 'publish',
 			'posts_per_page' => $settings['pagination']['limit'] ?? 10,
-			'orderby'        => $source['sort']['orderBy'] ?? 'date',
-			'order'          => $source['sort']['order'] ?? 'DESC',
 		);
+		$args = array_merge( $args, ProductSort::query_args( $source ) );
 
 		// Ensure proper paging is set.
 		// TODO: Handle 'paged' query var for frontend pagination.
@@ -576,7 +576,6 @@ class TableRenderer {
 			case 'specific':
 				if ( ! empty( $query_args['postIds'] ) ) {
 					$args['post__in'] = $query_args['postIds'];
-					$args['orderby']  = 'post__in'; // Preserve specific order.
 				} else {
 					// No products selected.
 					$args['post__in'] = array( 0 );
@@ -815,7 +814,9 @@ class TableRenderer {
 				break;
 
 			case 'date':
-				$date_obj = $product->get_date_created();
+				$date_obj = 'modified' === ( $settings['dateType'] ?? 'published' )
+					? $product->get_date_modified()
+					: $product->get_date_created();
 				if ( $date_obj ) {
 					echo esc_html( $date_obj->date_i18n( get_option( 'date_format' ) ) );
 				}
@@ -2149,6 +2150,10 @@ class TableRenderer {
 		$columns  = $table['columns'] ?? array();
 		$settings = $table['settings'] ?? array();
 
+		// Same columns as the first page load, which render() filters too.
+		/** This filter is documented in TableRenderer::render(). */
+		$columns = \apply_filters( 'productbay_table_columns', $columns, $table_id );
+
 		// Store cart settings for use in render methods.
 		$this->cart_settings = wp_parse_args(
 			$settings['cart'] ?? array(),
@@ -2221,7 +2226,7 @@ class TableRenderer {
 		 */
 		$args = \apply_filters( 'productbay_query_args', $args, $settings, $runtime_args );
 
-		$query = new \WP_Query( $args );
+		$query = ProductSort::query( $args );
 
 		ob_start();
 		if ( $query->have_posts() ) {
