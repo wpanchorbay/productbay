@@ -1,15 +1,15 @@
-# Copyright (C) 2026 WPAnchorBay
+# Copyright (C) 2027 WPAnchorBay
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: ProductBay – High-Performance Product Table for WooCommerce 1.3.7\n"
+"Project-Id-Version: ProductBay – High-Performance Product Table for WooCommerce 1.4.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/productbay\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-09T11:54:49+00:00\n"
+"POT-Creation-Date: 2027-01-01T21:49:24+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: productbay\n"
@@ -288,22 +288,22 @@ msgstr ""
 msgid "No significant field changes detected (likely a metadata or timestamp update)."
 msgstr ""
 
-#: app/Data/TableRepository.php:342
+#: app/Data/TableRepository.php:348
 msgctxt "table status"
 msgid "published"
 msgstr ""
 
-#: app/Data/TableRepository.php:344
+#: app/Data/TableRepository.php:350
 msgctxt "table status"
 msgid "private"
 msgstr ""
 
-#: app/Data/TableRepository.php:346
+#: app/Data/TableRepository.php:352
 msgctxt "table status"
 msgid "draft"
 msgstr ""
 
-#: app/Data/TableRepository.php:348
+#: app/Data/TableRepository.php:354
 msgctxt "table status"
 msgid "pending review"
 msgstr ""
@@ -436,8 +436,8 @@ msgid "Some items had issues:"
 msgstr ""
 
 #: app/Frontend/Shortcode.php:62
-#: app/Frontend/TableRenderer.php:318
-#: app/Frontend/TableRenderer.php:2017
+#: app/Frontend/TableRenderer.php:319
+#: app/Frontend/TableRenderer.php:2018
 #: assets/js/admin.js:20
 #: blocks/product-table/index.js:20
 #: blocks/tab-product-table/index.js:20
@@ -482,17 +482,17 @@ msgstr ""
 msgid "ProductBay: Previewing \"%1$s\" (status: %2$s). This URL is not accessible to public visitors."
 msgstr ""
 
-#: app/Frontend/TableRenderer.php:301
+#: app/Frontend/TableRenderer.php:302
 #: assets/js/admin.js:23
 msgid "Filter"
 msgstr ""
 
-#: app/Frontend/TableRenderer.php:318
+#: app/Frontend/TableRenderer.php:319
 msgid "Reset all filters to default"
 msgstr ""
 
-#: app/Frontend/TableRenderer.php:348
-#: app/Frontend/TableRenderer.php:1148
+#: app/Frontend/TableRenderer.php:349
+#: app/Frontend/TableRenderer.php:1149
 #: assets/js/admin.js:16
 #: assets/js/admin.js:19
 #: blocks/product-table/index.js:16
@@ -502,24 +502,24 @@ msgstr ""
 msgid "Add to Cart"
 msgstr ""
 
-#: app/Frontend/TableRenderer.php:353
+#: app/Frontend/TableRenderer.php:354
 msgid "View bulk list"
 msgstr ""
 
-#: app/Frontend/TableRenderer.php:354
+#: app/Frontend/TableRenderer.php:355
 msgid "View"
 msgstr ""
 
-#: app/Frontend/TableRenderer.php:489
-#: app/Frontend/TableRenderer.php:2300
+#: app/Frontend/TableRenderer.php:490
+#: app/Frontend/TableRenderer.php:2305
 msgid "No products found."
 msgstr ""
 
-#: app/Frontend/TableRenderer.php:508
+#: app/Frontend/TableRenderer.php:509
 msgid "Toggle Fullscreen"
 msgstr ""
 
-#: app/Frontend/TableRenderer.php:512
+#: app/Frontend/TableRenderer.php:513
 #: assets/js/admin.js:13
 #: assets/js/admin.js:16
 #: assets/js/admin.js:19
@@ -534,111 +534,111 @@ msgid "Close"
 msgstr ""
 
 #. translators: %d: number of available product options/variations
-#: app/Frontend/TableRenderer.php:778
+#: app/Frontend/TableRenderer.php:777
 #, php-format
 msgid "%d option available"
 msgid_plural "%d options available"
 msgstr[0] ""
 msgstr[1] ""
 
-#: app/Frontend/TableRenderer.php:798
+#: app/Frontend/TableRenderer.php:797
 msgid "Out of stock"
 msgstr ""
 
-#: app/Frontend/TableRenderer.php:800
+#: app/Frontend/TableRenderer.php:799
 msgid "On backorder"
 msgstr ""
 
 #. translators: %d: stock quantity
-#: app/Frontend/TableRenderer.php:803
+#: app/Frontend/TableRenderer.php:802
 #, php-format
 msgid "%d in stock"
 msgstr ""
 
-#: app/Frontend/TableRenderer.php:805
+#: app/Frontend/TableRenderer.php:804
 msgid "In stock"
 msgstr ""
 
 #. translators: %s: average star rating, e.g. "4.5"
-#: app/Frontend/TableRenderer.php:858
-#: app/Frontend/TableRenderer.php:878
+#: app/Frontend/TableRenderer.php:859
+#: app/Frontend/TableRenderer.php:879
 #, php-format
 msgid "Rated %s out of 5"
 msgstr ""
 
-#: app/Frontend/TableRenderer.php:884
+#: app/Frontend/TableRenderer.php:885
 msgid "No ratings"
 msgstr ""
 
-#: app/Frontend/TableRenderer.php:991
+#: app/Frontend/TableRenderer.php:992
 msgid "Buy product"
 msgstr ""
 
-#: app/Frontend/TableRenderer.php:1019
-#: app/Frontend/TableRenderer.php:1081
+#: app/Frontend/TableRenderer.php:1020
+#: app/Frontend/TableRenderer.php:1082
 msgid "View Options"
 msgstr ""
 
-#: app/Frontend/TableRenderer.php:1029
-#: app/Frontend/TableRenderer.php:1106
+#: app/Frontend/TableRenderer.php:1030
+#: app/Frontend/TableRenderer.php:1107
 msgid "Out of Stock"
 msgstr ""
 
-#: app/Frontend/TableRenderer.php:1122
+#: app/Frontend/TableRenderer.php:1123
 msgid "Select a product..."
 msgstr ""
 
-#: app/Frontend/TableRenderer.php:1124
+#: app/Frontend/TableRenderer.php:1125
 msgid "Select All"
 msgstr ""
 
-#: app/Frontend/TableRenderer.php:1138
+#: app/Frontend/TableRenderer.php:1139
 msgid "Increase"
 msgstr ""
 
-#: app/Frontend/TableRenderer.php:1139
+#: app/Frontend/TableRenderer.php:1140
 msgid "Decrease"
 msgstr ""
 
-#: app/Frontend/TableRenderer.php:1218
+#: app/Frontend/TableRenderer.php:1219
 msgid "Add to cart"
 msgstr ""
 
-#: app/Frontend/TableRenderer.php:1253
+#: app/Frontend/TableRenderer.php:1254
 msgid "Increase quantity"
 msgstr ""
 
-#: app/Frontend/TableRenderer.php:1254
+#: app/Frontend/TableRenderer.php:1255
 msgid "Decrease quantity"
 msgstr ""
 
-#: app/Frontend/TableRenderer.php:1740
+#: app/Frontend/TableRenderer.php:1741
 msgid "Add to bulk list"
 msgstr ""
 
-#: app/Frontend/TableRenderer.php:1741
+#: app/Frontend/TableRenderer.php:1742
 msgid "Added"
 msgstr ""
 
 #. translators: %d: number of selected categories
-#: app/Frontend/TableRenderer.php:1962
+#: app/Frontend/TableRenderer.php:1963
 #, php-format
 msgid "%s selected"
 msgstr ""
 
-#: app/Frontend/TableRenderer.php:1963
+#: app/Frontend/TableRenderer.php:1964
 msgid "All Categories"
 msgstr ""
 
-#: app/Frontend/TableRenderer.php:1991
+#: app/Frontend/TableRenderer.php:1992
 msgid "All Types"
 msgstr ""
 
-#: app/Frontend/TableRenderer.php:2016
+#: app/Frontend/TableRenderer.php:2017
 msgid "Search products..."
 msgstr ""
 
-#: app/Frontend/TableRenderer.php:2065
+#: app/Frontend/TableRenderer.php:2066
 msgid "Load More"
 msgstr ""
 
@@ -1195,6 +1195,24 @@ msgstr ""
 #: blocks/product-table/index.js:16
 #: blocks/tab-product-table/index.js:16
 msgid "Visibility"
+msgstr ""
+
+#: assets/js/admin.js:16
+#: blocks/product-table/index.js:16
+#: blocks/tab-product-table/index.js:16
+msgid "Date shown"
+msgstr ""
+
+#: assets/js/admin.js:16
+#: blocks/product-table/index.js:16
+#: blocks/tab-product-table/index.js:16
+msgid "Published date"
+msgstr ""
+
+#: assets/js/admin.js:16
+#: blocks/product-table/index.js:16
+#: blocks/tab-product-table/index.js:16
+msgid "Last modified date"
 msgstr ""
 
 #: assets/js/admin.js:16
@@ -2044,6 +2062,54 @@ msgid "Confirm"
 msgstr ""
 
 #: assets/js/admin.js:16
+#: blocks/product-table/index.js:16
+#: blocks/tab-product-table/index.js:16
+msgid "Newest published"
+msgstr ""
+
+#: assets/js/admin.js:16
+#: blocks/product-table/index.js:16
+#: blocks/tab-product-table/index.js:16
+msgid "Oldest published"
+msgstr ""
+
+#: assets/js/admin.js:16
+#: blocks/product-table/index.js:16
+#: blocks/tab-product-table/index.js:16
+msgid "Name: A to Z"
+msgstr ""
+
+#: assets/js/admin.js:16
+#: blocks/product-table/index.js:16
+#: blocks/tab-product-table/index.js:16
+msgid "Name: Z to A"
+msgstr ""
+
+#: assets/js/admin.js:16
+#: blocks/product-table/index.js:16
+#: blocks/tab-product-table/index.js:16
+msgid "Price: low to high"
+msgstr ""
+
+#: assets/js/admin.js:16
+#: blocks/product-table/index.js:16
+#: blocks/tab-product-table/index.js:16
+msgid "Price: high to low"
+msgstr ""
+
+#: assets/js/admin.js:16
+#: blocks/product-table/index.js:16
+#: blocks/tab-product-table/index.js:16
+msgid "Popularity"
+msgstr ""
+
+#: assets/js/admin.js:16
+#: blocks/product-table/index.js:16
+#: blocks/tab-product-table/index.js:16
+msgid "Picked order"
+msgstr ""
+
+#: assets/js/admin.js:16
 #: assets/js/admin.js:19
 #: blocks/product-table/index.js:16
 #: blocks/product-table/index.js:19
@@ -2117,6 +2183,12 @@ msgstr ""
 #: blocks/product-table/index.js:16
 #: blocks/tab-product-table/index.js:16
 msgid "Select product source"
+msgstr ""
+
+#: assets/js/admin.js:16
+#: blocks/product-table/index.js:16
+#: blocks/tab-product-table/index.js:16
+msgid "Product order"
 msgstr ""
 
 #: assets/js/admin.js:16

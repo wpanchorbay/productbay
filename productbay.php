@@ -4,7 +4,7 @@
  *
  * @package           productbay
  * @author            WPAnchorBay
- * @copyright         2026 WPAnchorBay
+ * @copyright         2027 WPAnchorBay
  * @license           GPL-2.0-or-later
  *
  * @wordpress-plugin
@@ -12,8 +12,8 @@
  * Plugin URI:        https://wpanchorbay.com/products/productbay
  * Source URI:        https://github.com/wpanchorbay/productbay
  * Description:       WooCommerce product tables with search, filters, and pagination for high-converting, responsive product listings and easy browsing.
- * Version:           1.3.7
- * Stable tag:        1.3.7
+ * Version:           1.4.0
+ * Stable tag:        1.4.0
  * Requires at least: 6.8
  * Requires PHP:      7.4
  * Author:            WPAnchorBay
@@ -24,7 +24,7 @@
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.txt
  * Requires Plugins:  woocommerce
  * WC requires at least: 6.1
- * WC tested up to:   11.3
+ * WC tested up to:   11.4
  */
 
 // Namespace - ProductBay.
@@ -42,7 +42,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Global Constants
  * Prefixed with PRODUCTBAY_
  */
-define( 'PRODUCTBAY_VERSION', '1.3.7' );
+define( 'PRODUCTBAY_VERSION', '1.4.0' );
 define( 'PRODUCTBAY_PLUGIN_NAME', 'productbay' );
 define( 'PRODUCTBAY_TEXT_DOMAIN', 'productbay' );
 define( 'PRODUCTBAY_OPTION_NAME', 'productbay' );

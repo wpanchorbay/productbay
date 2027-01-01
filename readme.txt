@@ -4,7 +4,7 @@ Tags: product table for woocommerce, woocommerce product table, woocommerce prod
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.7
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -243,7 +243,7 @@ Yes. Every table supports instant AJAX search, a price range filter (slider, inp
 
 = Does the plugin slow down my site? =
 
-No. ProductBay is built with performance as a core priority. Plugin assets are only loaded on pages where a table shortcode is present. Product queries are cached for 30 minutes using a stale-while-revalidate strategy to minimize database load. The frontend rendering engine is intentionally lightweight and optimized for Core Web Vitals.
+No. ProductBay is built with performance as a core priority. Table scripts are only loaded on pages that show a table. Products are read from the database when a table is rendered; the only data the plugin caches is the choices in the filter dropdowns. The frontend rendering engine is intentionally lightweight and optimized for Core Web Vitals.
 
 = Does the plugin call any external services or load remote scripts? =
 
@@ -284,6 +284,18 @@ Use the support forum on this plugin's WordPress.org page. We aim to respond wit
 
 
 == Changelog ==
+
+= 1.4.0 =
+
+* New: Choose the order of products in a table: newest, oldest, name, price or popularity. Hand-picked tables keep the picked order unless you change it.
+* New: The Date column can show the last modified date instead of the published date.
+* Improved: SKU search in the product picker (type `sku:` and then the SKU) finds any part of a SKU, across all products.
+* Improved: Columns changed by the `productbay_table_columns` filter now stay the same after searching, filtering or changing page.
+* Improved: The buttons in the table show an outline when reached with the keyboard.
+* Improved: Backslashes typed into table names, headings and labels are now kept when a table is saved.
+* Updated: For developers: the `orderby` value that `productbay_query_args` receives is now `date ID`, or `productbay_price` and `productbay_popularity` for those orders.
+* Updated: For developers: a `productbay_before_save_table` callback should return its data without added slashes, because ProductBay now adds them itself.
+* Updated: Tested with WooCommerce 11.4.
 
 = 1.3.7 =
 
@@ -389,6 +401,9 @@ Use the support forum on this plugin's WordPress.org page. We aim to respond wit
 * Initial release of ProductBay.
 
 == Upgrade Notice ==
+
+= 1.4.0 =
+New product order options for tables, a last modified date option and better SKU search.
 
 = 1.3.7 =
 Compatibility update for WordPress 7.2, plus a small product table display fix.
